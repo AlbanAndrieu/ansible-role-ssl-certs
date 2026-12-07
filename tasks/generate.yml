@@ -1,4 +1,9 @@
 ---
+  - name: Enforce minimum size for newly generated RSA keys
+    assert:
+      that:
+        - ssl_certs_key_size | int >= 3072
+
   - name: Generate RSA key
     command: "openssl genrsa -out {{ ssl_certs_privkey_path }} {{ ssl_certs_key_size }}"
     args:

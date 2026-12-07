@@ -50,6 +50,7 @@
       group: "{{ ssl_certs_path_group }}"
       mode: "{{ ssl_certs_mode }}"
       force: "{{ ssl_certs_force_replace }}"
+    no_log: true
     when: >
       ( stat_privkey.stat.exists )
       and ( ssl_certs_local_privkey_data | length == 0 )
@@ -82,6 +83,12 @@
       - { content: "{{ ssl_certs_local_privkey_data|default }}", dest: "{{ ssl_certs_privkey_path }}" }
     no_log: true
     tags: [ssl-certs,configuration]
+
+  - name: Enforce minimum size for new DHE parameters
+    assert:
+      that:
+        - ssl_certs_dhparam_size | int >= 3072
+    when: ssl_certs_generate_dh_param | bool
 
   - name: Generate strong DHE parameter - https://weakdh.org/
     command: openssl dhparam -dsaparam -out {{ ssl_certs_dhparam_path }} {{ ssl_certs_dhparam_size }} creates={{ ssl_certs_dhparam_path }}

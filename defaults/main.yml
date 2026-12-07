@@ -27,6 +27,6 @@ ssl_certs_local_privkey_data: ""
 ssl_certs_local_cert_data: ""
 
 ssl_certs_generate_self_signed: true
-ssl_certs_key_size: "2048"
+ssl_certs_key_size: "3072"
 ssl_certs_generate_dh_param: false
-ssl_certs_dhparam_size: "2048"
+ssl_certs_dhparam_size: "3072"
